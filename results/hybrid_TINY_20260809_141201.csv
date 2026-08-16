@@ -1,0 +1,255 @@
+query,expanded_query,model,k,alpha,top_source,top_header,embed_ms,retrieve_ms,llm_s,total_s,llm_pct,answer
+how to create LDAP account,how to create ldap account provision new user useradd adduser ldapadd slapadd scripts useradd,TINY,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,247.48,3.62,13.82,14.08,98.2,"To create an LDAP account on Sandesh LDAP, follow these steps:
+
+1. First of all, check in Sandesh LDAP also that whether the username is available or not. Goto 10.107.1.65/phpldapa/admin and check if there is some existing account with same username or not.
+
+2. For institutes staff:
+
+- For PCLab RA or sysad, useradd -g staff -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>
+- Add them in EEStaff mailing list
+- For faculty
+- Useradd -g fac -d /home/faculty/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>
+- Add them in approprate mailing list (EEFaulcy, EESeminar Commfac, CCfac,...) also remove the moderation tick so that their mails don't need approval and also create EE LDAP account.
+
+3. For Post Doc
+
+- Useradd -g postdoc -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>
+- For Conference
+- Useradd -g confr -d /home/conference/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>
+- Add them in approprate mailing list (EESeminar,EEStudents)
+
+4. After creating account, run the command ""/etc/cron.daily/user_accounts_list_in_bhairav"" to give desired password.
+
+5. Run the command ""/etc/cron.daily/user_accounts_list_in_bhairav"" to give desired password.
+
+6. Run the command ""/etc/cron.daily/user_accounts_list_in_bhairav"" to give desired password.
+
+7. Run the command ""/etc/cron.daily/user_accounts_list_in_bhairav"" to give desired password.
+
+8. Run the command ""/etc/"
+how to create bhairav account,how to create bhairav account provision new user useradd adduser faculty staff useradd createusernpasswd,TINY,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,39.74,2.07,9.47,9.51,99.6,"To create a bhairav account for faculty, permanent staffs, and PC Lab RAs, follow these steps:
+
+1. Check if the username is available or not.
+
+a. Go to Sandesh LDAPI (https://10.107.1.65/phpldapa/login.php) and enter the username ""staff"" in the username field.
+
+b. Enter the password ""password"" in the password field.
+
+c. Click on the ""Login"" button.
+
+d. If the username is available, you will be redirected to the EE LDAPI (https://10.107.1.65/phpldapa/login.php) login page.
+
+2. For PCLab RA or sysad, add them to the EE LDAPI mailing list.
+
+a. Go to Sandesh LDAPI (https://10.107.1.65/phpldapa/login.php) and enter the username ""staff"" in the username field.
+
+b. Enter the password ""password"" in the password field.
+
+c. Click on the ""Login"" button.
+
+d. If the username is available, you will be redirected to the EE LDAPI (https://10.107.1.65/phpldapa/login.php) login page.
+
+3. For faculty, add them to the EE LDAPI mailing list.
+
+a. Go to Sandesh LDAPI (https://10.107.1.65/phpldapa/login.php) and enter the username ""faculty"" in the username field.
+
+b. Enter the password ""password"" in the password field.
+
+c. Click on the ""Login"" button.
+
+d. If the username is available, you will be redirected to the EE LDAPI (https://10.107.1.65/phpldapa/login.php) login page.
+
+4. For PCLab RA or sysad, create a new account.
+
+a. Go to Sandesh LDAPI (https://10.107.1.65/phpldapa/login.php) and enter the username ""staff"" in the"
+how to create sandesh account,how to create sandesh account provision new user useradd adduser ldap scripts createusernpasswd,TINY,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,33.33,1.64,9.99,10.02,99.7,"To create a sandesh account for faculty and institute staff, follow these steps:
+
+1. First of all, check in Sandesh LDAP (Library Data Access and Preservation) to see if the username is available. If it is, proceed to the next step.
+
+2. For institutes, go to the EE_user_managemeent.txt file and search for the username you want to create. If the username is available, proceed to the next step.
+
+3. For PCLab RA or sysad, go to the EE_user_managemeent.txt file and search for the username you want to create. If the username is available, proceed to the next step.
+
+4. For faculty, go to the EE_user_managemeent.txt file and search for the username you want to create. If the username is available, proceed to the next step.
+
+5. For Post Doc, go to the EE_user_managemeent.txt file and search for the username you want to create. If the username is available, proceed to the next step.
+
+6. For Conferece, go to the EE_user_managemeent.txt file and search for the username you want to create. If the username is available, proceed to the next step.
+
+7. After creating the account, run the command ""passwd <USER_ID>"" to give the desired password.
+
+8. Run the command ""/etc/cron.daily/user_accounts_list_in_bhairav"" to create the account in LDAP.
+
+9. After creating the account, transfer the backup folder of megha to Megha server. ""scp -r /raid/backup_Deleted_Accounts/megha/userid root@10.107.1.12:/pathAccordingToProgram(e.g. for project staff:/pg/ps/)/""
+
+10. Transfer the backup of sandesh to sandesh server: ""scp /raid/backup_Deleted_Accounts/sandesh/userid root@10.107.1.18:/var/mail/""
+
+Note: Make sure to replace the username, username, username, username, username, username, username, username, username, username, username,"
+3rd floor switch is down what to do,3rd floor switch is down what to do troubleshoot unreachable offline,TINY,3,0.7,EE_IP_locations.txt,Wifi6 PoE IP information based on Locations,33.89,1.55,18.6,18.63,99.8,"The WiFi6 PoE IP information based on Locations provided in the text mentions that the 3rd floor of the old building is down. The IP address for POE switch 10.107.93.51, 10.107.93.81, and 10.107.93.100-200 are DHCP IP ranges for the 3rd floor. The IP address for access points of the 3rd floor main EE building is 10.107.93.52-70, and the IP address for 1st and 2nd floors is 10.107.46.52-70 and 10.107.47.100-200, respectively. The IP address for access points of the 2nd floor main EE building is 10.107.56.52-70, and the IP address for 3rd floor is 10.107.76.51. The IP address for access points of the GG building is 10.107.93.51, 10.107.93.81, and 10.107.93.100-200. The IP address for access points of the 1st floor main EE building is 10.107.46.52-70, and the IP address for 2nd floor is 10.107.47.100-200. The IP address for access points of the 3rd floor main EE building is 10.107.76.51, and the IP address for 2nd floor is 10.107.76.52-70. The IP address for access points of the GG building is 10.107.93.51, 10.107.93.81, and 10.107.93.100-200."
+how to do bhairav ip blocking,how to do bhairav ip blocking iptables ipset fail2ban firewall,TINY,3,0.7,Bhairav_IP_Blocking.txt,Bhairav IP Blocking,34.98,1.59,13.78,13.82,99.7,"To block IP addresses that do brutal force SSH login using IPset, follow these steps:
+
+1. Find out the IP that is doing the SSH login attack from log files or using fail2ban (see below section).
+
+2. Now block the IP using IPset.
+
+   ```
+   grep -i failed /var/log/secure
+   ```
+
+   This command will list all the IPs that have failed authentication attempts in the last 24 hours.
+
+   ```
+   ipset add blacklist <ip>
+   ipset save
+   ```
+
+   To view the IPs currently in blacklist, run the command:
+
+   ```
+   ipset list blacklist
+   ```
+
+   To unblock an IP that was added in blacklist, run the command:
+
+   ```
+   ipset del blacklist <ip>
+   ipset save
+   ```
+
+3. To unblock an IP that was added in blacklist, run the command:
+
+   ```
+   fail2ban-client status sshd
+   ```
+
+   This command will list all the IPs that have multiple failed authentication attempts via SSH.
+
+   ```
+   fail2ban-client set sshd unbanip <ip>
+   ```
+
+   Note:
+   - Fail2Ban is a tool that automatically blocks IP addresses that have multiple failed authentication attempts via SSH.
+   - To get the list of IPs blocked by Fail2ban, run the command:
+   ```
+   fail2ban-client-client status sshd
+   ```
+
+   - To unblock an IP blocked by Fail2Ban, run the command:
+   ```
+   fail2ban-client-client set sshd unbanip <ip>
+   ```
+
+   Note:
+   - The command to restart bhairav is:
+   ```
+   sudo ufw default deny incoming
+   sudo ufw default allow outgoing
+   ```
+
+   - The command to add support for plain login is:
+   ```
+   sudo ufw default allow outgoing
+   ```
+
+   - The command to add support for plain login is:
+   ```
+   sudo ufw default allow outgoing
+   ```
+
+   - The command to set sync time date --set=""$(ssh user@server date)"" is:"
+adding member to mailing list,adding member to mailing list mailman listserv subscribe,TINY,3,0.7,Misc.txt,Run postalias /etc/postfix/maps/aliases in bhairav.,37.58,1.15,15.92,15.96,99.8,"To add a member to a mailing list in bhairav, you need to follow these steps:
+
+1. Go to the '/etc/postfix/maps/alias_files/' directory and create a new alias file for the new member.
+2. Add the new member's email address to the appropriate line in the alias file.
+3. Run the command 'postalias /etc/postfix/maps/aliases' to make the changes reflect in the bhairav interface.
+
+To remove a member from a mailing list in bhairav, you need to follow these steps:
+
+1. Go to the '/etc/postfix/maps/alias_files/' directory and find the member's email address.
+2. Remove the line containing the member's email address from the alias file.
+3. Run the command 'postalias /etc/postfix/maps/aliases' to make the changes reflect in the bhairav interface.
+
+To edit the gateway user in bhairav for external access, you need to follow these steps:
+
+1. Switch to root mode in bhairav by running 'sudo' command.
+2. Find the file 'gateway.c' in the '/etc/gateway/' directory.
+3. Edit the file by compiling it as 'gcc gateway.c -o gateway' and then running 'sudo ./gateway'.
+4. The file will be updated with the new gateway account details.
+
+To add a member to a mailing list in bhairav, you need to follow these steps:
+
+1. Go to the '/etc/postfix/maps/alias_files/' directory and create a new alias file for the new member.
+2. Add the new member's email address to the appropriate line in the alias file.
+3. Run the command 'postalias /etc/postfix/maps/aliases' to make the changes reflect in the bhairav interface.
+
+To remove a member from a mailing list in bhairav, you need to follow these steps:
+
+1. Go to the '/etc/postfix/maps/alias_files/' directory and find the member's email address.
+2. Remove the line containing the member's email address from the alias file.
+3. Run the command 'postalias /etc/postfix/maps/aliases' to make the"
+what to do after preliminary shortlist in phd admission,what to do after preliminary shortlist in phd admission,TINY,3,0.7,Steps_for_sorting_the_phd_applicants_list.txt,Steps for sorting the phd applicants list,40.63,1.29,11.93,11.97,99.6,"To answer the question, here are some suggestions/bugs from the PhD Admission Process:
+
+1. Do not mention candidate's name in the preliminary shortlisted file.
+2. Add a timescale along with each update of marks, attendance, and paper code.
+3. Attended = grey, paper code entered = yellow, marks entered = green in the marks_phd_admin file.
+4. Filter, other cutoffs editable after exam_phd file.
+5. Export called_aux.tex and export the exported file to sort the Jinja template output.
+6. Increase the limit of role from varchar 20 to at least 350.
+7. Barcode scanner is slow sometimes, as a result, the paper code 1A546 is entered as 1A45, missing the last digit '6'.
+8. Send the form-s to the preliminary shortlisted students.
+9. Add the lines in httpd.conf to add the proxy configuration for the PhD Admission Process.
+10. Edit the announcement section of the EE website before sending the mail.
+11. After the deadline, disable the login /<div/> box to prevent login.
+12. To publish the shortlisted pdf, comment the login /<div/> box to disable login."
+how to setup the TA preference form,how to setup the ta preference form,TINY,3,0.7,TA_Preference_form.txt,TA Preference form,52.86,1.13,11.36,11.41,99.5,"To setup the TA preference form, follow these steps:
+
+1. Login to the TA preference form database using the provided database credentials.
+2. Copy the template from the previous eeta_<yyyy><semester> database to create a new database.
+3. Create a new folder in the same directory as the template.
+4. Run the Juypter notebook in the folder to create a new environment.
+5. Copy the details of all TA eligible students from the previous year's data into a CSV file.
+6. Make sure that the case of the RollNo is the same in both (18D07... or 18d07...) and for the new first years with 0 CP.
+7. Make sure that the total number of students that have filled the TA preference form is equal to the total of Course TA needs.
+8. Run the notebooks in order 1..., 2..., 3... and 4...
+9. Once you have run all 4 files, send the AllotedList.csv to the Office.
+10. Ensure that the course needs according to last years data.
+11. Run the notebooks in order 1..., 2..., 3... and 4...
+12. Once you have run all 4 files, send the AllotedList.csv to the Office.
+13. If someone is facing issues, send the AllotedList.csv to the Office.
+14. Once the TA login ids are added to the TA alias, the web interface will automatically update the TA alias.
+15. If the web interface is not working, check the database credentials and make sure the database is up and running."
+steps for configuring DHCP snooping or stopping DHCP relay,steps for configuring dhcp snooping or stopping dhcp relay,TINY,3,0.7,Steps_for_Configuring_DHCP_Snooping_or_Stopping_DHCP_Relay.txt,Steps for Configuring DHCP Snooping or Stopping DHCP Relay,36.5,1.68,16.09,16.13,99.8,"1. Login to the switch using the telnet command.
+2. Type 'enable' or 'en' for logging into the previleged EXEC mode.
+3. We need to check the number of the vlan - Type 'show vlan'. It will show the details as below. VLAN Name Status Ports
+4. 1 default active - 47 VLAN0047 active Gi0/1, Gi0/2, Gi0/3, Gi0/4, Gi0/5, Gi0/6, Gi0/7, Gi0/8, Gi0/9, Gi0/10, Gi0/11, Gi0/12, Gi0/13, Gi0/14, Gi0/15, Gi0/16,Gi0/17, Gi0/18, Gi0/19,Gi0/20, Gi0/21, Gi0/22, Gi0/23, Gi0/24
+5. For configurating the DHCP snooping, we need to go to configure mode.
+6. Type 'configure terminal' or 'config t' to enter the configuration mode.
+7. Now enter the command 'ip dhcp snooping'. This is a global configuration command to globally enable DHCP snooping.
+8. Type 'ip dhcp snooping vlan &lt;vlan_no.&gt;' for configurating particular vlan for dhcp snooping. Here the command is 'ip dhcp snooping vlan 47'.
+9. Now type 'exit' to get out from the configurating mode and we can check the dhcp snooping by using the command 'show ip dhcp snooping'.
+10. We can see 47 is enabled as displayed below switch2-vlan47#show ip dhcp snooping Switch DHCP snooping is enabled DHCP snooping is configured on following VLANs: 47 DHCP snooping is operational on following VLANs: 47 DHCP snooping is configured on the following L3 Interfaces: If we want to disable snooping , use the commands 'no ip dhcp snooping vlan"
+wifi not working troubleshooting,wifi not working troubleshooting troubleshoot unreachable offline access point ap wlan ssid,TINY,3,0.7,Accesspoints.txt,Accesspoints,29.44,1.61,15.35,15.38,99.8,"Context:
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+# Accesspoints '''List of WiFi Access Points''' : By default for admin panel username is blank and password is sg*** For IITB wireless AP details and reset status on APs you can check the excel sheet on ee.sysad account named ""EE WiFi Location and IP addresses"" or use the link: [https://docs.google.com/spreadsheets/d/1lAA-tmS7wqwgusHdCjEWHemMLBWv0WzMtX-2ntujMlE/edit#giid=1772719441]
+
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+Faculty Room </u> :Wifi Router : Linksys E900 :SSID : GG4wifi :IP Address : http://10.107.88.100
+
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+GG 4th Floor - Visiting Faculty Room </u> :Wifi Router : Linksys E900 :SSID : GG4wifi :IP Address : http://10.107.88.100
+
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+GG Conference Room </u> :Wifi Router : Linksys E3200 :SSID : RS Room WiFi :IP Address : http://10.107.39.201
+
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+GG Conference Room </u> :Wifi Router : Linksys E1200 :SSID : GGconf_new :IP Address : 192.168.1.1
+
+[Source: Accesspoints.txt]
+[Topic: Accesspoints]
+1st Floor Facuty Area </u> :Wifi Router : CiScco Linksys E1200 :SSID : EE Faculty WiFi :IP Address : http://10.107.41.200"

@@ -1,0 +1,72 @@
+timestamp,query,index_name,embed_model,llm_model,k,embed_time_ms,retrieve_time_ms,llm_time_s,total_time_s,llm_pct,top_source,relevance_score,answer
+2026-08-05T17:18:33.740483,how to create LDAP account,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,276.47,12.65,71.68,71.97,99.6,EE_user_management.txt,,"To create an LDAP account for a user, follow these steps:
+
+1. Login to LDAP (10.107.1.65) using root.
+2. Navigate to the /var/ldap/scripts directory.
+3. Create a file with the user's details (and Today's Date as the name). The details should include userid, rollno, groupID, ""Full Name"", and ExpiryDate.
+4. The GroupID will be in the format ""Program|Specialization|Year"". For faculty, the GroupID will be 7000.
+5. Run the script for account creation using the command ""./createusernpasswd\_pstaff.pl <filename>"" for project staff or ""./createusernpasswd.pl <filename>"" for students and faculty.
+6. Login to Bhairav and su to root.
+7. Edit the /etc/postfix/maps/aliases file and add an alias entry for the new user.
+8. Save and run the postalias command.
+
+For creating a misc account, the steps are similar, but the GroupID will be 9013+1(year) and the ExpiryDate should not be provided.
+
+For creating a course account, create a corresponding group in Megha, Sharada, and CUDA server by editing the /etc/"
+2026-08-05T17:19:02.562440,how to create bhairav account,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,261.37,0.86,28.56,28.82,99.1,Login_From_Outside_IITB.txt,,I don't have information in the context about creating a new Bhairav account. The context only provides instructions on how to log into an existing Bhairav account from outside IITB using SSH.
+2026-08-05T17:19:57.762552,how to create sandesh account,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,120.05,0.12,55.08,55.2,99.8,SquirrelMail.txt,,"To create a Sandesh account, follow the steps mentioned in the context:
+
+1. Login to LDAP (10.107.1.65) using root.
+2. Create a file with the user's details, including userid, rollno, groupID, Full Name, and Date in the format dd/mm/yyyy.
+3. Run the script for account creation using the command `./createusernpasswd.pl <filename>`.
+4. To create a password for the newly created user or to change the password of an existing user, use the command `./passwordchange.pl userid`.
+5. After creating the account, follow the Gmail setup instructions provided in the context to set up the Sandesh account on Gmail.
+
+Make sure to replace `<filename>`, `<bhairav_username>`, `<bhairav_password>`, `<sandesh_username>`, `<sandesh_password>`, `<IITB_LDAP_ID>`, and `<IITB_LDAP_password>` with the actual values."
+2026-08-05T17:21:22.580990,3rd floor switch is down what to do,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,57.48,0.06,84.76,84.82,99.9,EE_switches_locations.txt,,"Based on the context provided, the 3rd floor switch (Lan and POE) was replaced on July 18, 2024. If the switch is down, you can follow these steps to troubleshoot:
+
+1. Check the physical connections: Make sure the RJ-45 cable is properly connected to the switch and the power source.
+2. Verify the power source: Ensure that the power source is working correctly.
+3. Check the LED indicators: Look for any error messages or blinking lights on the switch.
+4. Access the switch: Use the IP address and credentials provided in the context (10.107.79.251, username: admin, password: 0ir***) to access the switch through the command-line interface or web UI.
+5. Check the configuration: Verify that the switch has been configured correctly, including the VLAN and IP address settings.
+6. Check for errors: Use the 'show' commands to check for any errors or issues with the switch.
+7. Perform a factory reset: If all else fails, you can perform a factory reset on the switch using the 'default config' command. However, this will erase all current configurations, so make sure to backup any important configurations before performing a factory reset.
+
+If you are unable to resolve the issue using these steps, you may need to contact Cisco support"
+2026-08-05T17:22:21.287603,how to do bhairav ip blocking,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,42.15,0.04,58.66,58.71,99.9,Bhairav_IP_Blocking.txt,,"To block an IP that is doing a brute force attack on Bhairav using ipset, follow these steps:
+
+1. Find the IP address of the attacking source using log files or tools like fail2ban. You can use the command `grep -i failed /var/log/secure` to search for failed SSH login attempts in the log files.
+2. Once you have identified the IP address, block it using ipset by running the command `ipset add blacklist <ip>`.
+3. To view the list of IP addresses currently in the blacklist, use the command `ipset list blacklist`.
+4. To unblock an IP address, use the command `ipset del blacklist <ip>` and save the changes.
+
+Keep in mind that IPs blocked using ipset are permanently blocked, and the only way to unblock them is by removing them from the blacklist."
+2026-08-05T17:23:47.920973,adding member to mailing list,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,41.47,0.16,86.59,86.63,100.0,Misc.txt,,"To add a member to a mailing list using the given context, follow these steps:
+
+1. Log in to the sandesh server using root.
+2. Navigate to the mailman\_scripts directory: `cd mailman_scripts/`
+3. Check if the list\_config file is present. If not, create one with the same name and add `send_reminders = False` to the file.
+4. Create a new file with the name of the mailing list that needs to be created.
+5. Create a new file for each mailing list containing the list of members to be added to that particular mailing list. Add the member's email address to the file.
+6. Execute the script `./create_new_mailing_list_with_members.sh <mailing_list_file>`.
+7. Add the contents of the new_mailing_list_alias\_<current_timestamp> file in /etc/postfix/maps/aliases in bhairav.
+8. Run the command `postalias /etc/postfix/maps/aliases` in bhairav.
+9. Try sending a mail to the newly created mailing list and see if the member receives the mail.
+
+Alternatively, you can also add members to an alias file in Bhairav:
+
+1. Log in to Bhairav"
+2026-08-05T17:25:17.457520,what to do after preliminary shortlist in phd admission,minilm_flat_300,all-MiniLM-L6-v2,mistral-7b-instruct-v0.2.Q4_K_M.gguf,5,106.37,0.07,89.43,89.54,99.9,Ph.D._Online_Admission_Process.txt,,"After preliminary shortlisting in PhD admission, the following steps need to be taken:
+
+1. Update the 'num\_of\_cand' COLUMN of 'main\_shortlist' TABLE.
+2. Fill in the 'deptregno' COLUMN of Interview\_form TABLE for each shortlisted candidate.
+3. Use SQL queries to update other columns in Interview\_form TABLE.
+4. Check the permissions of mail\_success\_log and mail\_fail\_log files and set appropriate permissions using 'chmod 777 filepath/filename'.
+5. Create appropriate folders, message filters, and monitor mails.
+6. Edit the httpd.conf file to make the form live.
+7. Get the list of faculty committees from eeoffice and use the STABLE MARRIAGE code to allot students to committees.
+8. Reply to queries from candidates using the Bhairav user details provided.
+9. Export marks and other details from the Excel sheet for shortlisting and put or change the cutoff as told by the Professors.
+10. Generate the final list in PDF format using the provided script and modify the latex file as needed.
+11. Implement improvements such as shifting of entries across specializations, displaying current status of an entry on scanning, adding REE and PWD id in all web inter"

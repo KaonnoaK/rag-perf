@@ -1,0 +1,156 @@
+query,expanded_query,model,k,alpha,top_source,top_header,embed_ms,retrieve_ms,llm_s,total_s,llm_pct,answer
+how to create LDAP account,how to create ldap account provision new user useradd adduser ldapadd slapadd scripts useradd,Q4,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,137.4,5.33,89.8,89.95,99.8,"To create an LDAP account, first check if the username is available in Sandesh LDAP by going to 10.107.1.65/phpldapadmin and checking for an existing account with the same username. If the username is available, follow the instructions in the context for the specific role (faculty, institute staff, PCLab RA or sysadmin, postdoc, or conference) to create the account on Bhairav using the ""useradd"" command and add the user to the appropriate mailing list. After creating the account, run the command ""passwd <USER_ID>"" to give the desired password and then run ""/etc/cron.daily/user_accounts_list_in_bhairav"". If you need to define a password policy for the LDAP account, refer to the instructions in the ""Password_Policy_on_Sandesh_LDAP.txt"" source."
+how to create bhairav account,how to create bhairav account provision new user useradd adduser faculty staff useradd createusernpasswd,Q4,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,378.46,12.35,83.74,84.14,99.5,"To create a Bhairav account, follow these steps:
+
+1. Check if the username is available in Sandesh LDAP by visiting 10.107.1.65/phpldapadmin and ensuring that there is no existing account with the same username.
+
+2. Based on the user type, use the appropriate useradd command:
+   - For faculty: `useradd -g fac -d /home/faculty/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>`
+   - For institute staff: `useradd -g staff -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>`
+   - For PCLab RA or sysad: `useradd -g sysad -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>`
+   - For postdoc: `useradd -g postdoc -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>`
+   - For conference: `useradd -g confr -d /home/conference/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>`
+
+3. Add the user to the appropriate mailing list and remove moderation tick.
+
+4. Run the command `passwd <USER_ID>` to set the desired password.
+
+5. Execute the command ""/etc/cron.daily/user_accounts_list_in_bhairav"".
+
+6. (For project staff) If applicable, run the script `./createusernpasswd_pstaff.pl <filename>`.
+
+7. The account creation is now complete."
+how to create sandesh account,how to create sandesh account provision new user useradd adduser ldap scripts createusernpasswd,Q4,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,382.88,2.74,62.26,62.64,99.4,"To create a Sandesh account, follow these steps:
+
+1. Check if the username is available in the Sandesh LDAP server by visiting 10.107.1.65/phpldapadmin and ensuring that there is no existing account with the same username.
+2. Use the command `useradd` to create the account with the following details:
+   - Group ID: `sysad`
+   - Home directory: `/home/staff/<USER_ID>`
+   - Full Name: Enter the name of the user
+   - Create a home directory: `-m`
+   - Set the shell: `-s /bin/bash`
+
+   The command will look like this:
+   ```
+   useradd -g sysad -d /home/staff/<USER_ID> -c ""Full Name"" -m -s /bin/bash <USER_ID>
+   ```
+
+3. Add the user to the EESysad mailing list.
+4. Set the password for the user using the `passwd` command: `passwd <USER_ID>`
+5. Run the command ""/etc/cron.daily/user_accounts_list_in_bhairav""
+
+Please note that the context does not mention anything about transferring backup files or using a specific Perl script for creating the account."
+3rd floor switch is down what to do,3rd floor switch is down what to do troubleshoot unreachable offline,Q4,3,0.7,EE_IP_locations.txt,Wifi6 PoE IP information based on Locations,118.55,3.35,107.8,107.92,99.9,"Based on the context provided, the IP address for the POE switch on the 3rd floor old building is 10.107.76.51. If the switch is down, you may need to check its physical connections and power supply first. If the issue persists, you can try the following steps:
+
+1. Check the switch logs for any error messages or warnings.
+2. Reset the switch to its factory defaults using the console or web interface.
+3. Update the switch firmware to the latest version.
+4. If the issue still persists, contact Cisco technical support for further assistance.
+
+As for the IP address for the DHCP range on the 3rd floor, it is 10.107.79.100-200."
+how to do bhairav ip blocking,how to do bhairav ip blocking iptables ipset fail2ban firewall,Q4,3,0.7,Bhairav_IP_Blocking.txt,Bhairav IP Blocking,319.17,2.38,90.05,90.37,99.6,"To block IPs that do brute force SSH login on Bhairav using ipset, follow these steps:
+
+1. Find the IP address causing the brute force attack from log files or using fail2ban.
+2. Block the IP using ipset:
+   ```
+   ipset add blacklist <IP_address>
+   ipset save
+   ```
+3. To view the IPs currently in the blacklist, use:
+   ```
+   ipset list blacklist
+   ```
+4. To unblock an IP, use:
+   ```
+   ipset del blacklist <IP_address>
+   ipset save
+   ```
+
+Keep in mind that IPs blocked using ipset are permanently blocked, and the only way to unblock them is by removing them from the blacklist.
+
+Alternatively, you can use Fail2Ban, which automatically blocks IPs that have multiple failed SSH attempts. The block is in effect for one day. To get the list of IPs blocked by Fail2Ban, use:
+
+```
+fail2ban-client status sshd
+```
+
+To unblock an IP blocked by Fail2Ban, use:
+
+```
+fail2ban-client set sshd unbanip <IP_address>
+```"
+adding member to mailing list,adding member to mailing list mailman listserv subscribe,Q4,3,0.7,Misc.txt,Run postalias /etc/postfix/maps/aliases in bhairav.,284.9,1.87,120.9,121.19,99.8,"To add a member to a mailing list using the information provided in the context, follow these steps:
+
+1. Log in to Bhairav with root permission.
+2. Go to the directory `/etc/postfix/maps/alias_files/`.
+3. Open the appropriate alias file for the mailing list and add the new member's email address.
+4. Save the file and run the command `postalias /etc/postfix/maps/aliases`.
+5. Go to the Mailman interface and add the new member to the mailing list.
+
+Here's a more detailed explanation:
+
+1. Log in to the Bhairav server as the root user.
+2. Navigate to the directory `/etc/postfix/maps/alias_files/`. This directory contains all the alias files, and you can add new members directly to the required alias file.
+3. Open the alias file for the mailing list using a text editor (for example, `nano`, `vim`, or `emacs`). Add the new member's email address to the file.
+4. Save the file and run the command `postalias /etc/postfix/maps/aliases` to make your changes get reflected.
+5. Go to the Mailman interface (sandesh, according to the context) and add the new member to the mailing list.
+
+Keep in mind that the context does not provide specific instructions on how to access the Mailman interface. You may need to consult other resources or contact your system administrator for assistance with that part of the process."
+what to do after preliminary shortlist in phd admission,what to do after preliminary shortlist in phd admission,Q4,3,0.7,Steps_for_sorting_the_phd_applicants_list.txt,Steps for sorting the phd applicants list,235.78,16.82,63.31,63.57,99.6,"After preparing the preliminary shortlist in the PhD admission process, the next steps are:
+
+1. Make the format of the Excel sheet as per the table in the phdamisson database.
+2. Do not mention the candidate's name in the preliminary shortlisted file.
+3. Edit the announcement section of the ee website and send Form-S to the preliminary shortlisted students by following the instructions provided.
+4. After the deadline, comment the login /<div/> box to disable login.
+5. Publish the shortlisted students' list in the provided Google Spreadsheet."
+how to setup the TA preference form,how to setup the ta preference form,Q4,3,0.7,TA_Preference_form.txt,TA Preference form,266.49,1.7,110.73,111.0,99.8,"To set up the TA preference form, follow these steps:
+
+1. Go to the URL: <https://www.ee.iitb.ac.in/eeta>
+2. Access the database: Log in to 10.107.1.132/phpmyadmin using the credentials: User ID - root, Password - Pclab@2019.
+3. Create a new database by copying the template from the previous database with the format eeta\_<yyyy><semester>.
+4. Download and extract the contents of the 'choices' folder from the previous eeta\_<yyyy><semester> database to a new folder.
+5. Create a Jupyter environment in the new folder and run the Jupyter Notebook.
+6. Ensure the students table as a csv file is present in the same directory.
+7. Obtain CPI details from the asc using EE office credentials and fill in the CPI details for all TA eligible students.
+8. Fill in the course needs according to last year's data for the courses\_new.csv file.
+9. Run the notebooks in order 1, 2, 3, and 4.
+10. Send the AllotedList.csv to the Office once all 4 files have been run.
+
+For the automation to Add TA login ids to TA alias, use the web interface to add TA's to the alias of the name <courseNumber> by selecting the course from the dropdown and writing the mail ids of TA's to be added in a field in a comma-separated fashion. Use another field to delete email ids of TA's from the course using a dropdown. When the 'Submit' button is clicked, the TA's will be added to the alias <courseNumber> in LDAP (1.65)."
+steps for configuring DHCP snooping or stopping DHCP relay,steps for configuring dhcp snooping or stopping dhcp relay,Q4,3,0.7,Steps_for_Configuring_DHCP_Snooping_or_Stopping_DHCP_Relay.txt,Steps for Configuring DHCP Snooping or Stopping DHCP Relay,179.83,2.62,142.9,143.08,99.9,"To configure DHCP snooping on a switch following the context provided, please do the following steps:
+
+1. Login to the switch using the telnet.
+2. Type 'enable' or 'en' for logging into the privileged EXEC mode.
+3. Check the number of the VLAN, type 'show vlan'. Find the VLAN number you want to configure, in this case, it's VLAN 47.
+4. Type 'configure terminal' or 'config t' to enter the configure mode.
+5. Enter the command 'ip dhcp snooping'. This is a global configuration command to enable DHCP snooping.
+6. Type 'ip dhcp snooping vlan <vlan\_no.', for configuring particular VLAN for DHCP snooping, in this case, 'ip dhcp snooping vlan 47'.
+7. Type 'exit' to get out from configuring mode.
+8. Check DHCP snooping by using the command 'show ip dhcp snooping'. You should see VLAN 47 enabled.
+
+To stop DHCP relay, use the commands 'no ip dhcp snooping vlan <vlan\_no>' and 'no ip dhcp snooping' in configure mode.
+
+Make sure to copy the current configuration to the startup configuration to make the changes permanent.
+
+Here's the summary of the steps:
+
+1. Login to the switch using the telnet.
+2. Enable privileged EXEC mode.
+3. Check the VLAN number.
+4. Enter configure mode.
+5. Enable DHCP snooping globally.
+6. Enable DHCP snooping on the desired VLAN.
+7. Exit configure mode.
+8. Check DHCP snooping status.
+9. Copy the configuration to the startup configuration."
+wifi not working troubleshooting,wifi not working troubleshooting troubleshoot unreachable offline access point ap wlan ssid,Q4,3,0.7,Accesspoints.txt,Accesspoints,405.38,9.19,113.85,114.26,99.6,"Based on the context provided, if you are experiencing issues with the WiFi not working, you can try the following troubleshooting steps:
+
+1. Check the SSID of the WiFi network you are trying to connect to from the list provided in the Accesspoints.txt file.
+2. Ensure that you are within the range of the Access Point.
+3. Make sure your device is capable of connecting to the specific WiFi standard (2.4GHz or 5GHz) that the Access Point is using.
+4. Verify that the IP address and key or password provided in the Accesspoints.txt file match the ones on your device.
+5. If the Access Point is using LDAP authentication, make sure you have the correct LDAP credentials.
+6. Restart the WiFi router or Access Point if it has been recently reset or if there have been any recent configuration changes.
+7. If the issue persists, check the IITB_Wireless.txt file for any information related to network issues or maintenance in the affected area.
+
+If the problem cannot be resolved using the above steps, you may need to contact the IITB wireless support team for further assistance."

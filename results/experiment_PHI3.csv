@@ -1,0 +1,361 @@
+timestamp,query,index_name,embed_model,llm_model,k,embed_time_ms,retrieve_time_ms,llm_time_s,total_time_s,llm_pct,top_source,relevance_score,answer
+2026-08-05T19:27:41.812737,how to create LDAP account,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,221.41,2.12,67.82,68.05,99.7,EE_user_management.txt,,"To create an LDAP account for students or faculty, follow these steps:
+
+1. Login to LDAP using root: 10.107.1.65
+2. Navigate to the scripts directory: cd /var/ldap/scripts
+3. Create a file with the current date as the filename (e.g., `YYYYMMDD.txt`).
+4. Add the following details to the file:
+
+```
+userid,rollno,groupID,""Full Name"",Date
+```
+
+- `userid`: The username for the new account.
+- `rollno`: The student's roll number.
+- `groupID`: The group ID for the student. For students, use: `1` (Program|Specialization|Year). For faculty, use `7000`.
+- `""Full Name""`: The full name of the student or faculty.
+- `Date`: The date of account creation, in the format dd/mm/yyyy (e.g., 25/01/2022).
+
+5. Run the script for account creation:
+
+For students:
+```
+./createusernpasswd.pl userid
+```
+
+For faculty:
+```
+./account_creation_for_faculty.pl userid
+```
+
+6. After creating the account, add the following entries in the aliases file `/etc/postfix/aliases`
+
+7.
+```
+
+7. To add the following entries in the /etc/postfix/aliases
+
+7. I am available. I amdraft.postmaster. I.
+
+7.postmaster.org. I'll. I'm sorry.postmaster.org. I'sorry.org.postfix.org. I'll. Postfix. Postfix. Posting.post.postfix.org.postfix.org: Posting. Posting. Postfix. Postfix.post. Posting.postfix.post. You.postfix.postfix. I'p.post. PostFix:<briefly. Postfix. Postfix.
+
+Postfix. Postix. Posting.
+<code. Posting.
+
+system. Post
+<code:
+
+
+<code
+
+<brief."
+2026-08-05T19:28:01.708901,how to create bhairav account,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,327.1,0.43,19.57,19.9,98.4,Login_From_Outside_IITB.txt,,"To create a Bhairav account, you need to ssh -XY <bhairavid>@www.ee.iitb.ac.in. This will take you to the bhairav account. From there, you will need to go to the sharada account to add your details."
+2026-08-05T19:28:44.948464,how to create sandesh account,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,32.97,0.07,43.21,43.24,99.9,SquirrelMail.txt,,"To create a Sandesh account, follow these steps:
+
+1. Login to LDAP (10.107.1.65) using root.
+2. Create a file with the following details (and today's date as the name):
+   - userid,rollno,groupID, ""Full Name"", Date (in the format dd/mm/yyyy only)
+   - GroupID will be: Program|Specialization|Year
+   - GroupID for faculty will be 7000
+3. Run the script for account creation as follows:
+   - For students: ./createusernpasswd.pl <filename>
+   - For faculty: ./account_creation_for_faculty.pl <filename>
+
+After creating the account, you will need to add the newly created user to the proper mailing list. For students, add them to the 'eeseminar eestudents' mailing list, and for faculty, add them to the 'eefaculty' mailing list.
+
+To create a password for the newly created user or change the password of an existing user, run the following command:
+
+./passwordchange.pl userid
+
+Make sure to follow the Gmail setup procedure for Sandesh and Bhairav mailing accounts as mentioned in the [Source: Gmail_setup_for_Sandesh_and_Bhairav_mailing_accounts.txt] file."
+2026-08-05T19:30:02.906583,3rd floor switch is down what to do,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,140.69,0.12,77.82,77.96,99.8,EE_switches_locations.txt,,"To address the issue with the 3rd floor switch being down, you should first verify the switch's status and then follow the appropriate troubleshooting steps. Here's a general approach:
+
+1. Verify the switch's status:
+   - Connect to the switch using PuTTY or another terminal emulator.
+   - Enter the switch's IP address and login with the username ""admin"" and password ""0ir16sb.SSdj"".
+   - Check the switch's status by typing the command `show interfaces status`.
+
+2. If the switch is not responding, perform the following steps:
+   - Check the switch's logs for any error messages or indications of hardware or software issues.
+
+3. If the logs indicate a hardware issue, consider the following actions:
+   - Check the switch's power supply and cables to ensure they are properly connected and functioning.
+   - Verify the switch's hardware components, such as the power supply, fans, and LEDs.
+   - If possible, try to power cycle the switch by disconnecting the power cables and powering the switch back on.
+
+4. If the logs do not indicate any hardware issues, proceed with the following steps:
+   - Check the switch's network connectivity:
+   - Verify IP:10.107.107.107.107.107.107.107.107.107.107.107.107.107.107.107.107.107.1
+
+
+
+
+
+
+107.107.107.107.107.107.107.107:
+about.107:
+107:107:
+107:107:107:
+1:1
+
+
+1
+
+:
+3
+
+:
+
+:
+
+107.
+
+20: 107:
+:
+
+
+20:
+:107:
+:20:
+
+  
+3:
+This:
+107:
+107:
+37:
+This:
+This:
+
+3"
+2026-08-05T19:30:38.676362,how to do bhairav ip blocking,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,53.97,0.09,35.72,35.77,99.8,Bhairav_IP_Blocking.txt,,"1. Find out the IP that is doing the brute force ssh login from log files or using fail2ban(see below section).
+2. Now block the IP using ipset add blacklist <ip> and ipset save.
+3. To view the IP's currently in blacklist, do ipset list blacklist.
+4. To unblock an IP that was added in blacklist, do ipset del blacklist <ip> and ipset save.
+
+Note: The IP's blocked using ipset are permanently blocked. The only way to unblock those IP's is to remove them from the blacklist."
+2026-08-05T19:31:40.287124,adding member to mailing list,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,64.94,2.9,61.54,61.61,99.9,Misc.txt,,"To add a member to a mailing list in sandesh, follow these steps:
+
+1. Login to sandesh using root.
+2. Change directory to /mailman/scripts/ using the command: `cd mailman_scripts/`
+3. Check if the list_config file is present. If not, create it with the same name and add `send_reminders = False` to the file.
+4. Create a new file with each row as the name of the mailing list that needs to be created.
+5. Create a file for each mailing list containing the list of members to be added to that particular mailing list.
+6. Execute the following command to create a new mailing list with the specified name: `./create_new_mailing_list_with_members <mailing_list_file>` (Replace `<mailing_list_file>` with the file containing the list of mailing lists to be created).
+7. The new mailing list will be created in the format `new_mailing_list_alias_<current_timestamp>`.
+8. Add the contents of the `new_mailing_list_alias_<current_timestamp>` file in `/etc/postfix/maps/aliases`.
+9. Run `postalias /etc/postfix/maps/aliases` to update the aliases.
+10. Run `postalias /etc/postfix/aliases` to update the aliases in the main aliases file.
+11. Verify the changes by checking the `/etc/postfix/aliases` file.
+
+Remember to replace `<current_timestamp>` with the actual timestamp."
+2026-08-05T19:32:59.047103,what to do after preliminary shortlist in phd admission,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,45.58,0.04,78.72,78.76,99.9,Ph.D._Online_Admission_Process.txt,,"After the preliminary shortlist in Ph.D. Admission, you need to:
+
+1. Update the ''num_of_cand'' column of the ''main_shortlist'' TABLE with the candidate's details.
+2. Fill the ''deptregno'' column of the Interview_form TABLE using the following SQL query:
+
+```sql
+UPDATE Interview_form SET Interview_form.deptregno = (SELECT phdapp.deptregno FROM phdapp WHERE phdapp.deptregno = Interview_form.deptregno);
+```
+
+3. Update the ''deptregno'' column of the Interview_form TABLE using the following SQL query:
+
+```sql
+UPDATE Interview_form SET Interview_form.name = (SELECT phdapp.name FROM phdapp WHERE phdapp.deptregno = Interview_form.deptregno);
+```
+
+4. Mail the shortlisted candidates by sending an email with the hash-form link: [https://docs.google.com/spreadsheet/d/1XzJtFO_PhD_shortlisted_candidates_hash.xlsx]
+
+5. Publish the shortlisted candidates hash.xlsx file.
+
+6. Update the ''main_shortlisting.xlsx file.
+
+7. Create appropriate folders, and files.
+
+8. Create appropriate folders.
+
+9. Create a table.
+
+9.
+
+9. Create a file.
+
+9. Create.
+
+9. Create. Create.
+9. Create.
+9. Create.
+9. Create.
+
+9. Create.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Create.
+
+Create.
+
+
+
+
+
+
+Create.
+Create. Create. Create. Create. Create. Create. Create. Create. Create. Create. Create. Create. Create. Create. Create.
+
+:3. Create.
+
+Create. Create.
+
+
+
+
+
+
+
+
+Create.
+
+
+
+
+
+:
+Create.
+Create. Create.
+  
+   Create.
+
+:
+
+
+  
+   
+  
+Create.
+  
+  
+Create.
+    Cover:
+  
+    Search."
+2026-08-05T19:34:47.508344,how to setup the TA preference form,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,43.14,2.04,108.42,108.46,100.0,TA_Preference_form.txt,,"<. I.10.1ing1000 <5.20:1:12323232323minta/instem2 ACC1:instemulthe2324 and <25220:105 <5<my.23<5<204l<220232:22:2:250202:<5:202020f<20<<information: Instm.10f122522   <my25
+
+
+
+
+222.2.1:2 2 
+22   :-25104.2 by020
+:instead.23. ByA. Instemart.   Verya. 22.1.2. Re.22. Here. Veride. I 
+
+.23<re. Instalrat.int. See. Newalk:1.10:1:2.your.m. IRCl.sys<N10<8-aparam1021:2-0000010000
+
+
+223<3000.1313<30<100< Backup<4414151000.0.05:20:20:4cking.10<41.104<4f4545<1:124:<12<5:1255<3<<55<35:10<3leffle521<5510\ UIDUl15iding 110ice/1 1-1- IMDU-101210121:
+
+1021:11:l
+
+:
+23lifester13llike-1-10:13.1323a.13ram1.11:1:ss/1:1: Froming-124_my_newrs. IMA.1113/backs///ettide_Noting. In here notle1013lelemaskle3. Field.1"
+2026-08-05T19:35:39.897983,steps for configuring DHCP snooping or stopping DHCP relay,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,286.68,0.05,52.1,52.39,99.5,Steps_for_Configuring_DHCP_Snooping_or_Stopping_DHCP_Relay.txt,,"1. Login to the switch using the telnet.
+2. Type 'enable' or 'en' for logging into the previleged EXEC mode.
+3. Type 'show vlan' to check the number of VLANs.
+4. For configuring DHCP snooping, go to configure mode by typing 'configure terminal'.
+5. Type 'ip dhcp snooping' to globally enable DHCP snooping.
+6. Type 'ip dhcp snooping vlan &lt;vlan_no.&gt;' to configure DHCP snooping for a specific VLAN. For example, 'ip dhcp snooping vlan 47'.
+7. Type 'exit' to get out from configuring mode.
+8. Check DHCP snooping by using the command 'show ip dhcp snooping'.
+9. To disable DHCP snooping, use the commands 'no ip dhcp snooping vlan &lt;vlan_no.&gt;' and 'no ip dhcp snooping' in configure mode.
+1 Written by:
+
+After configuring, make sure to copy the current configuration to the startup configuration using the command 'copy running-config startup-config' to ensure the changes are saved and applied on bootup after powering down the switch."
+2026-08-05T19:37:15.665606,wifi not working troubleshooting,minilm_flat_300,all-MiniLM-L6-v2,Phi-3-mini-4k-instruct-q4.gguf,5,407.36,0.26,95.36,95.77,99.6,Accesspoints.txt,,"3-3.10.307.107.107.10
+307:300:307: Access Point. If100307:
+
+3007:30070030030000:
+300:307:100:
+
+3
+
+
+
+
+
+
+
+
+:
+
+3s
+300.
+
+:
+
+
+
+
+
+
+
+
+
+
+
+5:
+
+3s
+
+
+    :wis
+
+
+    :23007
+
+:w30
+
+  
+  
+   of579702:
+  
+  
+  
+7:1:120777 tocmeeting tol:
+in
+  
+7 to access to77 secoul077777 and7:
+7075077:
+:
+
+77777:
+
+:
+
+
+
+
+
+
+
+
+
+777777777 of2077 tolwif to777777777777777507770:0:77777 and77 and:B7 and17 
+
+of7735377774435 and7w333277777777777777:177:7777777:777777 and527777433152323 to access to7833 to77233333332353345later to7333775342500755ifi7777755 of3355507:IP8555552222233  9.032233334 
+77744   to of 
+ 
+IP77 
+ 
+ 545: 
+7527335: 3s: 4s ands andtoo7: 
+I74"

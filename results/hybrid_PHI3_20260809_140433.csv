@@ -1,0 +1,68 @@
+query,expanded_query,model,k,alpha,top_source,top_header,embed_ms,retrieve_ms,llm_s,total_s,llm_pct,answer
+how to create LDAP account,how to create ldap account provision new user useradd adduser ldapadd slapadd scripts useradd,PHI3,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,271.03,6.31,21.33,21.61,98.7,"First of all check in Sandesh LDAP also that whether the username is available or not. Goto 10.107.1.65/phpldapadmin, and check if there is some existing account with same username or not."
+how to create bhairav account,how to create bhairav account provision new user useradd adduser faculty staff useradd createusernpasswd,PHI3,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,296.8,10.87,9.48,9.79,96.9,"To create a Bhairav account, first check in Sandesh LDAP to see if the username is available. Then, use the appropriate useradd command based on the role (faculty, institute staff, etc.) and provide the necessary details. After creating the account, run the `passwd` command to set the password and execute the `user_accounts_list_in_bhairav` script. For project staff, you can use the `createusernpasswd_pstaff.pl` script with the desired filename."
+how to create sandesh account,how to create sandesh account provision new user useradd adduser ldap scripts createusernpasswd,PHI3,3,0.7,EE_user_management.txt,Creating accounts in Bhairav for faculty and institute staff:,180.62,4.22,7.2,7.39,97.5,"First of all check in Sandesh LDAP also that whether the username is available or not. Goto 10.107.1.65/phpldapadmin, and check if there is some existing account with same username or not.
+
+After creating the account, run <code> passwd Sandesh</code> command to give desired password."
+3rd floor switch is down what to do,3rd floor switch is down what to do troubleshoot unreachable offline,PHI3,3,0.7,EE_IP_locations.txt,Wifi6 PoE IP information based on Locations,61.28,2.02,40.35,40.42,99.8,"For the 3rd floor switch, the IP address is 10.107.76.51, Gateway is 10.107.79.250, Subnet mask is 255.255.240.0, and DNS is 10.200.1.11. The DHCP IP range for the 3rd floor is 10.107.76.52-70, 10.107.79.100-200. If the 3rd floor switch is down, you should check the network connectivity, verify the DHCP settings, and ensure that the switch is powered on and connected to the network. If the issue persists, consider contacting the network administrator or the equipment vendor for further assistance."
+how to do bhairav ip blocking,how to do bhairav ip blocking iptables ipset fail2ban firewall,PHI3,3,0.7,Bhairav_IP_Blocking.txt,Bhairav IP Blocking,375.99,2.4,35.24,35.62,98.9,"To block IP's that do brute force ssh login using ipset, follow these steps:
+
+1. Find out the IP that is doing the brute force attack from log files or using fail2ban. For example, you can use the command: `grep -i failed /var/log/secure`
+
+2. Once you have identified the IP, add it to the ipset blacklist using the command: `ipset add blacklist <ip>`
+
+3. Save the changes to the ipset blacklist using the command: `ipset save`
+
+To view the IP's currently in the blacklist, use the command: `ipset list blacklist`
+
+To unblock an IP that was added to the blacklist, use the command: `ipset del blacklist <ip>` and then save the changes using `ipset save`.
+
+Note: The IP's blocked using ipset are permanently blocked, and the only way to unblock them is to remove them from the blacklist.
+
+For fail2ban, you can use the following commands:
+
+1. To get the list of IP's blocked by fail2ban, use the command: `fail2ban-client status sshd`
+
+2. To unblock an IP blocked by fail2ban, use the command: `fail2ban-client set sshd unbanip <ip>`
+
+Remember to restart bhairav after creating the ipset blacklist using the command: `ipset create blacklist hash:ip hashsize 4096`"
+adding member to mailing list,adding member to mailing list mailman listserv subscribe,PHI3,3,0.7,Misc.txt,Run postalias /etc/postfix/maps/aliases in bhairav.,347.33,5.51,44.7,45.05,99.2,"To add a member to a mailing list, you can use the Mailman interface. After adding the new list in the Sandesh Mailman interface, you need to add some lines to Bhairav's aliases file and then execute the postalias command. Here's a step-by-step guide:
+
+1. Add the new member to the mailing list using the Mailman interface.
+2. Edit the aliases file in Bhairav's directory, typically located at /etc/postfix/maps/aliases.
+3. Add the new member's email address to the aliases file, following the format:
+   ```
+   <alias_name> <new_member_email>
+   ```
+4. Save the changes to the aliases file.
+5. Execute the postalias command:
+   ```
+   postalias /etc/postfix/maps/aliases
+   ```
+
+This will update the aliases file and add the new member to the mailing list."
+what to do after preliminary shortlist in phd admission,what to do after preliminary shortlist in phd admission,PHI3,3,0.7,Steps_for_sorting_the_phd_applicants_list.txt,Steps for sorting the phd applicants list,302.04,6.93,20.12,20.43,98.5,"After the preliminary shortlist in Ph.D. admission, be really careful when disqualifying a candidate. If candidates have applied for multiple categories (TA, RS, etc.), at least one qualification is enough."
+how to setup the TA preference form,how to setup the ta preference form,PHI3,3,0.7,TA_Preference_form.txt,TA Preference form,331.02,2.83,34.74,35.07,99.0,"To setup the TA preference form, please follow these steps:
+
+1. Login to 10.107.1.132/phpmyadmin using the user ID: root and password: Pclab@2019.
+2. Create a new database by copying the template from the previous eeta_<yyyy><semester> database.
+3. Access the students table as a CSV file in the same directory.
+4. Login to asc with EE office credentials and copy the details of all TA eligible students from the DD final year and MTech batch.
+5. Create a new folder and make a Jupyter environment. Run the Jupyter notebook in the new folder.
+6. Ensure that the RollNo case is consistent and add a minimum CPI for new first years with 0 CPI.
+7. Fill the course_new.csv with all courses given by the Office and ensure the total number of students who filled the TA preference form matches the total of Course TA needs.
+8. Run the notebooks in the order 1, 2, 3, and 4.
+9. Once all notebooks are run, send the AllottedList.csv to the Office.
+
+I don't know how to setup the TA preference form using the provided context."
+steps for configuring DHCP snooping or stopping DHCP relay,steps for configuring dhcp snooping or stopping dhcp relay,PHI3,3,0.7,Steps_for_Configuring_DHCP_Snooping_or_Stopping_DHCP_Relay.txt,Steps for Configuring DHCP Snooping or Stopping DHCP Relay,324.39,3.9,44.13,44.46,99.3,"1. Login to the switch using the telnet.
+2. Type 'enable' or 'en' for logging into the previleged EXEC mode.
+3. Type 'show vlan' to check the number of VLANs.
+4. For configuring DHCP snooping, type 'configure terminal' or 'config t'.
+5. Type 'ip dhcp snooping' to globally enable DHCP snooping.
+6. Type 'ip dhcp snooping vlan &lt;vlan_no.&gt;' (e.g., 'ip dhcp snooping vlan 47') to configure DHCP snooping for a specific VLAN.
+7. Type 'exit' to get out from configuring mode.
+8. To check DHCP snooping, use the command 'show ip dhcp snooping'.
+9. To disable DHCP snooping, use the commands 'no ip dhcp snooping vlan &lt;vlan_no.&gt;' and 'no ip dhcp snooping' in configure mode.
+10. After configuration, copy the current configuration to startup configuration using 'copy running-config startup-config'."
+wifi not working troubleshooting,wifi not working troubleshooting troubleshoot unreachable offline access point ap wlan ssid,PHI3,3,0.7,Accesspoints.txt,Accesspoints,464.43,1.78,23.18,23.65,98.0,I don't know. The provided context does not contain specific troubleshooting steps for when WiFi is not working.
